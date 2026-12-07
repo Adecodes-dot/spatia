@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spatia — geometry core tests</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --line: #262b36;
+    --text: #e6e9ef;
+    --muted: #949cad;
+    --pass: #35d07f;
+    --fail: #ff6b6b;
+    --accent: #6ea8ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 16px; background: var(--bg); color: var(--text);
+    font: 14px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; letter-spacing: .02em; }
+  .sub { color: var(--muted); margin: 0 0 24px; font-size: 13px; }
+  .summary {
+    display: flex; gap: 20px; align-items: baseline; flex-wrap: wrap;
+    padding: 16px 20px; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 10px; margin-bottom: 24px;
+  }
+  .summary .big { font-size: 26px; font-weight: 700; }
+  .ok { color: var(--pass); }
+  .bad { color: var(--fail); }
+  .suite { margin-bottom: 20px; }
+  .suite h2 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--accent); margin: 0 0 8px; font-weight: 600;
+  }
+  .case {
+    display: flex; gap: 10px; padding: 7px 12px; border-radius: 6px;
+    border: 1px solid transparent; align-items: flex-start;
+  }
+  .case + .case { margin-top: 2px; }
+  .case.fail { background: rgba(255,107,107,.07); border-color: rgba(255,107,107,.3); }
+  .mark { flex: none; width: 14px; font-weight: 700; }
+  .err {
+    white-space: pre-wrap; color: var(--fail); font-size: 12.5px;
+    margin: 6px 0 0 24px; padding-left: 12px; border-left: 2px solid rgba(255,107,107,.4);
+  }
+  .name { color: var(--text); }
+  .case.fail .name { color: #ffb0b0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Spatia — geometry core</h1>
+  <p class="sub">Runs with no toolchain. Reload after editing any file in <code>src/core/</code>.</p>
+  <div id="out">Running…</div>
+</div>
+
+<script type="module">
+  import { runAll, suites } from './tiny-test.js';
+  import './core.test.js';
+
+  const { passed, failed, results } = runAll();
+
+  // Expose for automated inspection from the browser tooling.
+  window.__SPATIA_TEST__ = { passed, failed, results };
+
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+  let html = `
+    <div class="summary">
+      <span class="big ${failed ? 'bad' : 'ok'}">${failed ? 'FAIL' : 'PASS'}</span>
+      <span><strong class="ok">${passed}</strong> passed</span>
+      <span><strong class="${failed ? 'bad' : ''}">${failed}</strong> failed</span>
+      <span style="color:var(--muted)">${suites.length} suites</span>
+    </div>`;
+
+  for (const suite of suites) {
+    const cases = results.filter((r) => r.suite === suite.name);
+    html += `<div class="suite"><h2>${esc(suite.name)}</h2>`;
+    for (const c of cases) {
+      html += `<div class="case ${c.ok ? '' : 'fail'}">
+        <span class="mark ${c.ok ? 'ok' : 'bad'}">${c.ok ? '✓' : '✗'}</span>
+        <span class="name">${esc(c.name)}</span>
+      </div>`;
+      if (!c.ok) html += `<div class="err">${esc(c.error)}</div>`;
+    }
+    html += `</div>`;
+  }
+
+  document.getElementById('out').innerHTML = html;
+  document.title = `${failed ? 'FAIL' : 'PASS'} — Spatia core tests`;
+</script>
+</body>
+</html>

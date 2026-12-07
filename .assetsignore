@@ -1,0 +1,12 @@
+# Not part of the app the browser loads
+.claude
+.wrangler
+node_modules
+test
+server.mjs
+worker.js
+wrangler.toml
+dev-server.ps1
+README.md
+.assetsignore
+TESTING.md

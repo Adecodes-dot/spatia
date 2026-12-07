@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Spatia — design your home to scale</title>
+  <meta name="description" content="Measure a room, furnish it in 3D to true scale, and see what it costs.">
+  <meta name="theme-color" content="#0f6b5c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="app.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+  <header class="top">
+    <span class="brand"><img src="icon.svg" alt="" width="28" height="28"><span class="brand-name">Spatia</span></span>
+    <label class="sr" for="room-select">Room</label>
+    <select id="room-select"></select>
+    <button type="button" id="room-add">+ Room</button>
+    <button type="button" id="units" aria-label="Switch units" title="Switch units"></button>
+  </header>
+
+  <nav class="steps" aria-label="Steps">
+    <button type="button" data-view="room"><b>1</b>Measure</button>
+    <button type="button" data-view="design"><b>2</b>Design</button>
+    <button type="button" data-view="budget"><b>3</b>Budget</button>
+  </nav>
+
+  <main>
+    <section id="v-room" class="view two-col" aria-label="Measure the room">
+      <div class="col">
+        <div id="room-form"></div>
+        <div id="measure" class="card"></div>
+        <div id="room-actions" class="row"></div>
+      </div>
+      <div class="col sticky"><div id="room-plan" class="plan-wrap"></div></div>
+    </section>
+
+    <section id="v-design" class="view two-col wide-left" aria-label="Design the room" hidden>
+      <div class="col sticky">
+        <div id="stage-bar"></div>
+        <div id="stage-2d" class="plan-wrap"></div>
+        <div id="stage-3d"></div>
+        <div id="issues"></div>
+        <div class="row end"><button type="button" class="primary" data-view="budget">Next: see the cost →</button></div>
+      </div>
+      <aside id="catalog" class="col" aria-label="Furniture catalog"></aside>
+    </section>
+
+    <section id="v-budget" class="view narrow" aria-label="Budget" hidden></section>
+  </main>
+
+  <div id="print"></div>
+  <noscript>Spatia needs JavaScript to run.</noscript>
+  <script type="module" src="src/app/main.js"></script>
+</body>
+</html>
